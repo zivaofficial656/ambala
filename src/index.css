@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf8f3;
+    color: #292929;
+    font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Cormorant Garamond', Georgia, Cambria, serif;
+    font-weight: 500;
+    color: #292929;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7a6030;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-luxury {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-medium uppercase tracking-luxury text-champagne-dark;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-7 bg-champagne;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-champagne px-7 py-3.5 text-xs font-medium uppercase tracking-editorial text-charcoal transition-all duration-300 hover:bg-champagne-light hover:shadow-soft focus-visible:outline-champagne-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal/25 bg-surface px-7 py-3.5 text-xs font-medium uppercase tracking-editorial text-charcoal transition-all duration-300 hover:border-champagne-dark hover:bg-beige-soft;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-champagne-dark/50 bg-transparent px-6 py-2.5 text-xs font-medium uppercase tracking-editorial text-champagne-deep transition-all duration-300 hover:border-champagne-dark hover:bg-champagne-dark hover:text-surface;
+  }
+
+  .hairline-card {
+    @apply rounded-2xl border border-beige-border bg-surface transition-all duration-500;
+  }
+
+  .input-luxury {
+    @apply w-full rounded-xl border border-beige-border bg-ivory/70 px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-soft transition-colors duration-200 focus:border-champagne-dark focus:bg-surface focus:outline-none;
+  }
+}
+
+/* Smooth reveal helper for subtle scroll animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
