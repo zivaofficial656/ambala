@@ -19,9 +19,9 @@ export function BrandLogo({ variant = 'header', onClick }: BrandLogoProps) {
       aria-label="Pretty Spa — Home"
     >
       <picture className="inline-flex items-center">
-        <source srcSet="/images/prity-spa-logo.webp" type="image/webp" />
+        <source srcSet="/images/prity-spa-ambala-logo.webp" type="image/webp" />
         <img
-          src="/images/Prity%20Spa.png"
+          src="/images/prity-spa-ambala-logo.png"
           alt="Prity Spa Ambala"
           width={600}
           height={338}

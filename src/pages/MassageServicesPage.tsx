@@ -15,7 +15,7 @@ export function MassageServicesPage() {
         title="Massage Services in Ambala | Full Body, Couple & Deep Tissue Massage"
         description="Discover professional massage therapies at Pretty Spa, Ambala: Swedish, Deep Tissue, Aromatherapy, Balinese, Thai, Head & Shoulder, Couple Spa, and Full Body Relaxation."
         path="/massage-services"
-        image="/images/prityspa3.webp"
+        image="/images/couple-massage-suite-ambala.webp"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'Service',
@@ -39,7 +39,7 @@ export function MassageServicesPage() {
         title="Body Massage & Restorative Therapies"
         description="Detailed guide to every massage style offered at Pretty Spa—helping you choose the ideal rhythm, pressure, and session duration before you book."
         breadcrumbLabel="Massage Services"
-        image="/images/prityspa3.webp"
+        image="/images/couple-massage-suite-ambala.webp"
         imageAlt="Private couple massage therapy suite with twin beds and warm pendant lamps at Pretty Spa Ambala"
         imageAspect="landscape"
       />

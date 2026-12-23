@@ -63,7 +63,7 @@ export function SpaServicesPage() {
         title="Spa Services in Ambala | Pretty Spa Luxury Wellness Menu"
         description="Browse luxury spa services at Pretty Spa, Ambala including Full Body Relaxation, Aromatherapy, Couple Spa Suites, Balinese, Thai, Swedish & Deep Tissue treatments."
         path="/spa-services"
-        image="/images/prityspa20.webp"
+        image="/images/jacuzzi-steam-suite-ambala.webp"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'ItemList',
@@ -82,7 +82,7 @@ export function SpaServicesPage() {
         title="Thoughtful Treatments for Rest & Balance"
         description="Explore our full menu of spa experiences crafted for residents and visitors seeking a calm luxury spa in Ambala, Haryana."
         breadcrumbLabel="Spa Services"
-        image="/images/prityspa20.webp"
+        image="/images/jacuzzi-steam-suite-ambala.webp"
         imageAlt="Private hydro-jet jacuzzi bathtub and marble glass steam shower suite at Pretty Spa Ambala"
         imageAspect="portrait"
       />

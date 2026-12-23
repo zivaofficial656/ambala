@@ -144,7 +144,7 @@ export function HomePage() {
             <div className="relative overflow-hidden rounded-[2rem] border border-beige-border bg-beige-soft p-2.5 shadow-soft sm:p-3.5">
               <div className="aspect-[4/3] w-full overflow-hidden rounded-[1.5rem]">
                 <img
-                  src="/images/prityspa13.webp"
+                  src="/images/luxury-spa-interior-ambala.webp"
                   alt="Signature couple spa suite with two massage beds, cherry blossom tree, gold mirror, rain shower, and jacuzzi tub at Pretty Spa Ambala"
                   className="h-full w-full object-cover object-center"
                   width={1280}
@@ -170,7 +170,7 @@ export function HomePage() {
             <div className="mx-auto max-w-md overflow-hidden rounded-[2rem] border border-beige-border bg-surface p-2.5 shadow-card sm:p-3.5 lg:max-w-lg">
               <div className="aspect-[4/5] overflow-hidden rounded-[1.5rem]">
                 <img
-                  src="/images/prityspa4.webp"
+                  src="/images/round-bed-luxury-spa-room-ambala.webp"
                   alt="Serene circular spa suite with white floral tree, feather wallpaper, lounge chair, and glass shower at Pretty Spa Ambala"
                   loading="lazy"
                   decoding="async"

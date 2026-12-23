@@ -41,7 +41,7 @@ export function GalleryPage() {
         title="Gallery | Pretty Spa Interiors & Treatment Rooms, Ambala"
         description="Explore the real interiors and suites of Pretty Spa in Ambala, Haryana — luxury reception, private massage rooms, couple spa suites, jacuzzi, and steam facilities."
         path="/gallery"
-        image="/images/prityspa13.webp"
+        image="/images/luxury-spa-interior-ambala.webp"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'ImageGallery',
@@ -55,7 +55,7 @@ export function GalleryPage() {
         title="Inside Pretty Spa, Ambala"
         description="Real photographs of our private treatment rooms, circular wellness suites, couple spa rooms, jacuzzi, steam enclosures, and welcoming reception."
         breadcrumbLabel="Gallery"
-        image="/images/prityspa13.webp"
+        image="/images/luxury-spa-interior-ambala.webp"
         imageAlt="Wide view of the signature couple spa suite with two massage beds, cherry blossom tree, and jacuzzi at Pretty Spa Ambala"
         imageAspect="landscape"
       />

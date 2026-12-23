@@ -39,7 +39,7 @@ export function AboutPage() {
         title="About Pretty Spa | Wellness Centre in Ambala, Haryana"
         description="Learn about Pretty Spa — a welcoming luxury spa and wellness sanctuary in Ambala, Haryana focused on peaceful ambience, hygiene, and personalized massage therapies."
         path="/about"
-        image="/images/prityspa4.webp"
+        image="/images/round-bed-luxury-spa-room-ambala.webp"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
@@ -63,7 +63,7 @@ export function AboutPage() {
         title="Understated Calm in the Heart of Ambala"
         description="Pretty Spa was envisioned as a quiet, dignified sanctuary where thoughtful touch, spotless surroundings, and serene interiors come together for genuine rest."
         breadcrumbLabel="About Us"
-        image="/images/prityspa4.webp"
+        image="/images/round-bed-luxury-spa-room-ambala.webp"
         imageAlt="Serene circular bed spa suite with white floral tree and glass shower inside Pretty Spa Ambala"
         imageAspect="portrait"
       />
