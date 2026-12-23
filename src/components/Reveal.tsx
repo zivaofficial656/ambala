@@ -8,9 +8,13 @@ interface RevealProps {
 
 export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
 
   useEffect(() => {
+    if (visible) return;
     const el = ref.current;
     if (!el) return;
     if (!('IntersectionObserver' in window)) {
@@ -32,13 +36,13 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [visible]);
 
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out ${
+      className={`reveal-item transition-all duration-700 ease-out ${
         visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
       } ${className}`}
     >

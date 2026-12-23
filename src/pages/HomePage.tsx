@@ -42,12 +42,16 @@ export function HomePage() {
   const whatsappUrl = getWhatsAppUrl();
   const hasRealPhone = isConfiguredPhone();
 
+  const featuredServices = useMemo(() => spaServices.filter((s) => s.featuredOnHome), []);
+
   const homeSchema = useMemo(
     () => ({
       '@context': 'https://schema.org',
       '@type': 'DaySpa',
       name: siteConfig.brandName,
       url: siteConfig.siteUrl,
+      image: `${siteConfig.siteUrl.replace(/\/$/, '')}${siteConfig.seo.ogImage}`,
+      ...(hasRealPhone ? { telephone: siteConfig.phoneDial } : {}),
       description: siteConfig.seo.defaultDescription,
       address: {
         '@type': 'PostalAddress',
@@ -72,7 +76,7 @@ export function HomePage() {
         })),
       },
     }),
-    [],
+    [hasRealPhone],
   );
 
   return (
@@ -241,7 +245,7 @@ export function HomePage() {
           </Reveal>
 
           <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {spaServices.map((service, idx) => (
+            {featuredServices.map((service, idx) => (
               <Reveal key={service.id} delayMs={Math.min(idx * 50, 250)}>
                 <ServiceCard service={service} onLearnMore={setSelectedService} />
               </Reveal>
@@ -475,13 +479,27 @@ export function HomePage() {
             {/* Google Maps Placeholder */}
             <div className="mt-6 overflow-hidden rounded-3xl border border-beige-border bg-surface">
               {siteConfig.googleMapsEmbedUrl ? (
-                <iframe
-                  title="Pretty Spa Ambala Location Map"
-                  src={siteConfig.googleMapsEmbedUrl}
-                  className="h-56 w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <div>
+                  <iframe
+                    title="Pretty Spa Ambala Location Map"
+                    src={siteConfig.googleMapsEmbedUrl}
+                    className="h-56 w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                  {siteConfig.googleMapsLinkUrl && (
+                    <div className="border-t border-beige px-5 py-3 text-right">
+                      <a
+                        href={siteConfig.googleMapsLinkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium uppercase tracking-editorial text-champagne-deep underline underline-offset-4 hover:text-charcoal"
+                      >
+                        Open in Google Maps
+                      </a>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <div className="flex h-48 flex-col items-center justify-center bg-beige-soft/60 px-6 text-center">
                   <MapPin className="h-6 w-6 text-champagne-dark" strokeWidth={1.5} />

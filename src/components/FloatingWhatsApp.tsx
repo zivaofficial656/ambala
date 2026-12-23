@@ -41,7 +41,7 @@ export function FloatingWhatsApp() {
         role="region"
         aria-label="Quick contact actions"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-2 gap-3">
+        <div className={`mx-auto grid max-w-lg gap-3 ${telHref ? 'grid-cols-2' : 'grid-cols-1'}`}>
           {telHref && (
             <a
               href={telHref}

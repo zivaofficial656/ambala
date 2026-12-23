@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { KeyboardEvent, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Expand, Phone } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
@@ -6,12 +6,29 @@ import { PageHero } from '../components/PageHero';
 import { Lightbox } from '../components/Lightbox';
 import { Reveal } from '../components/Reveal';
 import { galleryCategories, galleryItems, type GalleryCategory } from '../data/gallery';
+import { siteConfig } from '../config/siteConfig';
 import { getTelHref } from '../utils/whatsapp';
 
 export function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const telHref = getTelHref();
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = galleryCategories.length;
+    let nextIndex = -1;
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    if (e.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    if (e.key === 'Home') nextIndex = 0;
+    if (e.key === 'End') nextIndex = count - 1;
+    if (nextIndex !== -1) {
+      e.preventDefault();
+      setActiveCategory(galleryCategories[nextIndex].id);
+      setLightboxIndex(null);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   const visibleItems =
     activeCategory === 'all'
@@ -28,8 +45,8 @@ export function GalleryPage() {
         schema={{
           '@context': 'https://schema.org',
           '@type': 'ImageGallery',
-          name: 'Pretty Spa Ambala Gallery',
-          url: 'https://prettyspaambala.com/gallery',
+          name: `${siteConfig.brandName} ${siteConfig.city} Gallery`,
+          url: `${siteConfig.siteUrl.replace(/\/$/, '')}/gallery`,
         }}
       />
 
@@ -52,18 +69,25 @@ export function GalleryPage() {
               role="tablist"
               aria-label="Filter gallery images"
             >
-              {galleryCategories.map((cat) => {
+              {galleryCategories.map((cat, index) => {
                 const active = activeCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
+                    id={`gallery-tab-${cat.id}`}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls="gallery-tabpanel"
+                    tabIndex={active ? 0 : -1}
                     onClick={() => {
                       setActiveCategory(cat.id);
                       setLightboxIndex(null);
                     }}
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
                     className={`rounded-full px-5 py-2.5 text-xs font-medium uppercase tracking-editorial transition-all duration-200 ${
                       active
                         ? 'bg-champagne text-charcoal shadow-card'
@@ -81,7 +105,12 @@ export function GalleryPage() {
           </div>
 
           {/* Premium Responsive Masonry Grid — Preserves Every Photo's Original Aspect Ratio */}
-          <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3 xl:columns-4">
+          <div
+            id="gallery-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`gallery-tab-${activeCategory}`}
+            className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3 xl:columns-4"
+          >
             {visibleItems.map((item, idx) => (
               <Reveal
                 key={item.id}

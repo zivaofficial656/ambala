@@ -30,6 +30,7 @@ export function SeoHead({ title, description, path, image, schema, noIndex = fal
         ? image
         : `${cleanBase}${image}`
       : `${cleanBase}${siteConfig.seo.ogImage}`;
+    const imageAlt = `${siteConfig.brandName} — ${title}`;
 
     document.title = title;
     setMeta('name', 'description', description);
@@ -49,6 +50,7 @@ export function SeoHead({ title, description, path, image, schema, noIndex = fal
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('property', 'og:image', imageUrl);
+    setMeta('property', 'og:image:alt', imageAlt);
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:site_name', siteConfig.brandName);
     setMeta('property', 'og:locale', 'en_IN');
@@ -58,6 +60,7 @@ export function SeoHead({ title, description, path, image, schema, noIndex = fal
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
     setMeta('name', 'twitter:image', imageUrl);
+    setMeta('name', 'twitter:image:alt', imageAlt);
 
     // Dynamic page-specific JSON-LD
     const existingScript = document.getElementById('page-schema');

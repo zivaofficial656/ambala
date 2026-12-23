@@ -4,6 +4,7 @@ import { SeoHead } from '../components/SeoHead';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { whyChooseItems } from '../data/reasons';
+import { siteConfig } from '../config/siteConfig';
 import { getTelHref } from '../utils/whatsapp';
 
 const pillars = [
@@ -42,11 +43,11 @@ export function AboutPage() {
         schema={{
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
-          name: 'About Pretty Spa',
-          url: 'https://prettyspaambala.com/about',
+          name: `About ${siteConfig.brandName}`,
+          url: `${siteConfig.siteUrl.replace(/\/$/, '')}/about`,
           about: {
             '@type': 'DaySpa',
-            name: 'Pretty Spa',
+            name: siteConfig.brandName,
             address: {
               '@type': 'PostalAddress',
               addressLocality: 'Ambala',

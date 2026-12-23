@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
@@ -14,6 +14,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const telHref = getTelHref();
   const whatsappUrl = getWhatsAppUrl();
 
@@ -35,6 +36,27 @@ export function Header() {
       document.body.style.overflow = '';
     };
   }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!servicesOpen && !mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setServicesOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (servicesOpen && dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [servicesOpen, mobileOpen]);
 
   const isServicesActive =
     location.pathname === '/spa-services' || location.pathname === '/massage-services';
@@ -68,6 +90,7 @@ export function Header() {
 
           {/* Services Dropdown */}
           <div
+            ref={dropdownRef}
             className="relative"
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
@@ -92,8 +115,8 @@ export function Header() {
               role="menu"
               className={`absolute left-1/2 top-full w-64 -translate-x-1/2 pt-4 transition-all duration-200 ${
                 servicesOpen
-                  ? 'pointer-events-auto translate-y-0 opacity-100'
-                  : 'pointer-events-none -translate-y-1 opacity-0'
+                  ? 'visible pointer-events-auto translate-y-0 opacity-100'
+                  : 'invisible pointer-events-none -translate-y-1 opacity-0'
               }`}
             >
               <div className="rounded-2xl border border-beige-border bg-surface p-2 shadow-soft">
@@ -152,8 +175,8 @@ export function Header() {
       <div
         className={`fixed inset-x-0 top-20 z-30 h-[calc(100vh-5rem)] overflow-y-auto bg-ivory transition-all duration-300 lg:hidden ${
           mobileOpen
-            ? 'pointer-events-auto translate-y-0 opacity-100'
-            : 'pointer-events-none -translate-y-4 opacity-0'
+            ? 'visible pointer-events-auto translate-y-0 opacity-100'
+            : 'invisible pointer-events-none -translate-y-4 opacity-0'
         }`}
         aria-hidden={!mobileOpen}
       >

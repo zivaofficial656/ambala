@@ -25,8 +25,8 @@ export function ContactPage() {
         schema={{
           '@context': 'https://schema.org',
           '@type': 'ContactPage',
-          name: 'Contact Pretty Spa Ambala',
-          url: 'https://prettyspaambala.com/contact',
+          name: `Contact ${siteConfig.brandName} ${siteConfig.city}`,
+          url: `${siteConfig.siteUrl.replace(/\/$/, '')}/contact`,
           mainEntity: {
             '@type': 'DaySpa',
             name: siteConfig.brandName,
@@ -155,13 +155,27 @@ export function ContactPage() {
             {/* Map Block */}
             <div className="overflow-hidden rounded-3xl border border-beige-border bg-surface shadow-card">
               {siteConfig.googleMapsEmbedUrl ? (
-                <iframe
-                  title="Pretty Spa Location on Google Maps"
-                  src={siteConfig.googleMapsEmbedUrl}
-                  className="h-72 w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <div>
+                  <iframe
+                    title="Pretty Spa Location on Google Maps"
+                    src={siteConfig.googleMapsEmbedUrl}
+                    className="h-72 w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                  {siteConfig.googleMapsLinkUrl && (
+                    <div className="border-t border-beige px-5 py-3 text-right">
+                      <a
+                        href={siteConfig.googleMapsLinkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium uppercase tracking-editorial text-champagne-deep underline underline-offset-4 hover:text-charcoal"
+                      >
+                        Open in Google Maps
+                      </a>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <div className="flex min-h-[240px] flex-col items-center justify-center bg-beige-soft/60 p-8 text-center">
                   <MapPin className="h-7 w-7 text-champagne-dark" strokeWidth={1.5} />

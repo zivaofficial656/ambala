@@ -39,7 +39,8 @@ All configurable business details live in **`src/config/siteConfig.ts`**. Replac
 
 ## Content Placeholders to Replace
 - **Testimonials (`src/data/testimonials.ts`)**: Currently uses clearly labelled sample placeholder content. Replace with genuine, verified guest reviews when collected.
-- **Photography (`public/images/`)**: Contains 13 locally optimized progressive JPEG editorial spa photos (62 KB – 126 KB each) with zero repeated images on the homepage. You may replace any file with on-site photography using the same filename, or add dedicated photos for Balinese, Thai, and Couple Massage in `src/data/services.ts`.
+- **Photography (`public/images/`)**: Contains 20 optimized WebP spa photos (`prityspa1.webp`–`prityspa20.webp`), an optimized official logo (`Prity Spa.png` and `prity-spa-logo.webp`), and a static `1200×630` social sharing preview (`og-image.jpg`). Zero repeated images appear on the homepage.
+- **Favicons & Hosting (`public/`)**: Includes `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192x192.png`, and `_redirects` for SPA deep-link routing on Netlify/Cloudflare Pages.
 
 ## Included Pages
 1. `/` — Home
@@ -50,3 +51,4 @@ All configurable business details live in **`src/config/siteConfig.ts`**. Replac
 6. `/contact` — Contact Us & Appointment Enquiry (validated form + WhatsApp pre-filled draft)
 7. `/privacy-policy` — Privacy Policy
 8. `/terms-and-conditions` — Terms & Conditions
+9. `*` — Styled 404 Not Found page (`noIndex`)

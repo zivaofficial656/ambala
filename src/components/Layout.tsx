@@ -1,7 +1,20 @@
+import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { FloatingWhatsApp } from './FloatingWhatsApp';
+
+function PageLoader() {
+  return (
+    <div
+      className="flex min-h-[60vh] items-center justify-center bg-ivory"
+      role="status"
+      aria-label="Loading page"
+    >
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-beige-border border-t-champagne" />
+    </div>
+  );
+}
 
 export function Layout() {
   return (
@@ -14,7 +27,9 @@ export function Layout() {
       </a>
       <Header />
       <main id="main-content" className="flex-1">
-        <Outlet />
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <FloatingWhatsApp />

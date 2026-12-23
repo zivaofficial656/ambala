@@ -18,14 +18,17 @@ export function BrandLogo({ variant = 'header', onClick }: BrandLogoProps) {
       className="inline-flex shrink-0 items-center focus-visible:outline-champagne-dark"
       aria-label="Pretty Spa — Home"
     >
-      <img
-        src="/images/Prity%20Spa.png"
-        alt="Prity Spa Ambala"
-        width={1670}
-        height={941}
-        decoding="async"
-        className={`${sizeClass} max-w-full object-contain object-left`}
-      />
+      <picture className="inline-flex items-center">
+        <source srcSet="/images/prity-spa-logo.webp" type="image/webp" />
+        <img
+          src="/images/Prity%20Spa.png"
+          alt="Prity Spa Ambala"
+          width={600}
+          height={338}
+          decoding="async"
+          className={`${sizeClass} max-w-full object-contain object-left`}
+        />
+      </picture>
     </Link>
   );
 }

@@ -88,8 +88,8 @@ export function MassageServicesPage() {
                           alt={service.imageAlt}
                           loading="lazy"
                           decoding="async"
-                          width={service.slug === 'couple-massage' ? 1280 : 765}
-                          height={service.slug === 'couple-massage' ? 960 : 1020}
+                          width={service.imageWidth}
+                          height={service.imageHeight}
                           className="h-full w-full object-cover object-center"
                         />
                       </div>

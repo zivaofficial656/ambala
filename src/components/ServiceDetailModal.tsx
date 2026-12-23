@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Check, Clock, MessageCircle, Phone, Sparkles, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { SpaService } from '../data/services';
 import { getTelHref, getWhatsAppUrl } from '../utils/whatsapp';
+import { useDialogFocus } from './useDialogFocus';
 
 interface ServiceDetailModalProps {
   service: SpaService | null;
@@ -10,6 +11,11 @@ interface ServiceDetailModalProps {
 }
 
 export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useDialogFocus(Boolean(service), dialogRef, closeButtonRef);
+
   useEffect(() => {
     if (!service) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -40,8 +46,12 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 grid max-h-[90vh] w-full max-w-4xl overflow-hidden overflow-y-auto rounded-3xl border border-beige-border bg-ivory shadow-hover md:grid-cols-12">
+      <div
+        ref={dialogRef}
+        className="relative z-10 grid max-h-[90vh] w-full max-w-4xl overflow-hidden overflow-y-auto rounded-3xl border border-beige-border bg-ivory shadow-hover md:grid-cols-12"
+      >
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close treatment details"
@@ -54,6 +64,8 @@ export function ServiceDetailModal({ service, onClose }: ServiceDetailModalProps
           <img
             src={service.image}
             alt={service.imageAlt}
+            width={service.imageWidth}
+            height={service.imageHeight}
             className="h-full w-full object-cover"
           />
         </div>

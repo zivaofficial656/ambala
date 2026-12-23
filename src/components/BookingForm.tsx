@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { spaServices } from '../data/services';
 import { isConfiguredPhone, isConfiguredWhatsApp, siteConfig } from '../config/siteConfig';
@@ -38,12 +38,26 @@ const timeSlots = [
   '07:30 PM',
 ];
 
+function getLocalDateString(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 export function BookingForm({ defaultService = '', compact = false }: BookingFormProps) {
-  const today = useMemo(() => new Date().toISOString().split('T')[0], []);
+  const today = useMemo(() => getLocalDateString(), []);
+  const matchedDefaultService = useMemo(
+    () =>
+      spaServices.find((s) => s.name.toLowerCase() === defaultService.trim().toLowerCase())?.name ||
+      spaServices[0].name,
+    [defaultService],
+  );
   const [form, setForm] = useState<FormState>({
     name: '',
     phone: '',
-    service: defaultService || spaServices[0].name,
+    service: matchedDefaultService,
     guests: '1 Guest',
     date: '',
     time: '',
@@ -52,6 +66,13 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (defaultService) {
+      setForm((prev) => ({ ...prev, service: matchedDefaultService }));
+      setSubmittedUrl(null);
+    }
+  }, [defaultService, matchedDefaultService]);
 
   const telHref = getTelHref();
   const hasRealWhatsApp = isConfiguredWhatsApp();
@@ -71,6 +92,8 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
     }
     if (!form.date) {
       next.date = 'Please choose your preferred date.';
+    } else if (form.date < today) {
+      next.date = 'Please select today or a future date.';
     }
     if (!form.time) {
       next.time = 'Please choose your preferred time.';
@@ -86,7 +109,8 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
 
     const url = getWhatsAppUrl(form);
     setSubmittedUrl(url);
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (popup) popup.opener = null;
   };
 
   const handleCopyMessage = async () => {
@@ -141,8 +165,13 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
             onChange={(e) => update('name', e.target.value)}
             className="input-luxury"
             aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'booking-name-error' : undefined}
           />
-          {errors.name && <p className="mt-1.5 text-xs text-red-700">{errors.name}</p>}
+          {errors.name && (
+            <p id="booking-name-error" role="alert" className="mt-1.5 text-xs text-red-700">
+              {errors.name}
+            </p>
+          )}
         </div>
 
         {/* Phone */}
@@ -159,8 +188,13 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
             onChange={(e) => update('phone', e.target.value)}
             className="input-luxury"
             aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
           />
-          {errors.phone && <p className="mt-1.5 text-xs text-red-700">{errors.phone}</p>}
+          {errors.phone && (
+            <p id="booking-phone-error" role="alert" className="mt-1.5 text-xs text-red-700">
+              {errors.phone}
+            </p>
+          )}
         </div>
 
         {/* Service */}
@@ -174,6 +208,7 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
             onChange={(e) => update('service', e.target.value)}
             className="input-luxury"
             aria-invalid={Boolean(errors.service)}
+            aria-describedby={errors.service ? 'booking-service-error' : undefined}
           >
             {spaServices.map((service) => (
               <option key={service.id} value={service.name}>
@@ -181,7 +216,11 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
               </option>
             ))}
           </select>
-          {errors.service && <p className="mt-1.5 text-xs text-red-700">{errors.service}</p>}
+          {errors.service && (
+            <p id="booking-service-error" role="alert" className="mt-1.5 text-xs text-red-700">
+              {errors.service}
+            </p>
+          )}
         </div>
 
         {/* Guests */}
@@ -213,8 +252,13 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
             onChange={(e) => update('date', e.target.value)}
             className="input-luxury"
             aria-invalid={Boolean(errors.date)}
+            aria-describedby={errors.date ? 'booking-date-error' : undefined}
           />
-          {errors.date && <p className="mt-1.5 text-xs text-red-700">{errors.date}</p>}
+          {errors.date && (
+            <p id="booking-date-error" role="alert" className="mt-1.5 text-xs text-red-700">
+              {errors.date}
+            </p>
+          )}
         </div>
 
         {/* Time */}
@@ -228,6 +272,7 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
             onChange={(e) => update('time', e.target.value)}
             className="input-luxury"
             aria-invalid={Boolean(errors.time)}
+            aria-describedby={errors.time ? 'booking-time-error' : undefined}
           >
             <option value="">Select a preferred slot</option>
             {timeSlots.map((slot) => (
@@ -236,7 +281,11 @@ export function BookingForm({ defaultService = '', compact = false }: BookingFor
               </option>
             ))}
           </select>
-          {errors.time && <p className="mt-1.5 text-xs text-red-700">{errors.time}</p>}
+          {errors.time && (
+            <p id="booking-time-error" role="alert" className="mt-1.5 text-xs text-red-700">
+              {errors.time}
+            </p>
+          )}
         </div>
 
         {/* Notes */}

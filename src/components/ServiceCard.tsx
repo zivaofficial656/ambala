@@ -22,8 +22,8 @@ export function ServiceCard({ service, onLearnMore }: ServiceCardProps) {
           alt={service.imageAlt}
           loading="lazy"
           decoding="async"
-          width={765}
-          height={1020}
+          width={service.imageWidth}
+          height={service.imageHeight}
           className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
         />
       </div>

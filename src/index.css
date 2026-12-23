@@ -66,8 +66,10 @@
     scroll-behavior: auto;
   }
   .animate-fade-up,
-  .animate-fade-in {
+  .animate-fade-in,
+  .reveal-item {
     animation: none !important;
+    transition: none !important;
     opacity: 1 !important;
     transform: none !important;
   }

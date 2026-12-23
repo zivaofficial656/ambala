@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { GalleryItem } from '../data/gallery';
+import { useDialogFocus } from './useDialogFocus';
 
 interface LightboxProps {
   items: GalleryItem[];
@@ -10,6 +11,11 @@ interface LightboxProps {
 }
 
 export function Lightbox({ items, activeIndex, onClose, onChangeIndex }: LightboxProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useDialogFocus(activeIndex !== null, dialogRef, closeButtonRef);
+
   useEffect(() => {
     if (activeIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -40,8 +46,12 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex }: Lightbo
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-beige-border bg-ivory shadow-hover">
+      <div
+        ref={dialogRef}
+        className="relative z-10 w-full max-w-5xl overflow-hidden rounded-3xl border border-beige-border bg-ivory shadow-hover"
+      >
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close image preview"

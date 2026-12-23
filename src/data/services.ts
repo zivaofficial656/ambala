@@ -13,6 +13,8 @@ export interface SpaService {
   suggestedDurations: string[];
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   featuredOnHome: boolean;
 }
 
@@ -37,6 +39,8 @@ export const spaServices: SpaService[] = [
     suggestedDurations: ['60 min', '90 min'],
     image: '/images/prityspa5.webp',
     imageAlt: 'Private Swedish massage suite with crisp linens, bathrobe, fresh flowers, and glass shower at Pretty Spa Ambala',
+    imageWidth: 765,
+    imageHeight: 1020,
     featuredOnHome: true,
   },
   {
@@ -59,6 +63,8 @@ export const spaServices: SpaService[] = [
     suggestedDurations: ['60 min', '90 min'],
     image: '/images/prityspa7.webp',
     imageAlt: 'Deep tissue treatment suite with warm cove ceiling light, massage bed, bathrobe, and glass rain shower at Pretty Spa Ambala',
+    imageWidth: 765,
+    imageHeight: 1020,
     featuredOnHome: true,
   },
   {
@@ -81,6 +87,8 @@ export const spaServices: SpaService[] = [
     suggestedDurations: ['60 min', '90 min'],
     image: '/images/prityspa10.webp',
     imageAlt: 'Ornate gold-framed vanity mirror with aromatherapy oils, fresh roses, and warm mosaic pendant lamps at Pretty Spa Ambala',
+    imageWidth: 765,
+    imageHeight: 1020,
     featuredOnHome: true,
   },
   {
@@ -103,6 +111,8 @@ export const spaServices: SpaService[] = [
     suggestedDurations: ['60 min', '90 min'],
     image: '/images/prityspa17.webp',
     imageAlt: 'Warm-lit Balinese circular bed suite with twin backlit oval mirrors, brass sink, and purple orchids at Pretty Spa Ambala',
+    imageWidth: 765,
+    imageHeight: 1020,
     featuredOnHome: true,
   },
   {
@@ -125,6 +135,8 @@ export const spaServices: SpaService[] = [
     suggestedDurations: ['60 min', '90 min'],
     image: '/images/prityspa2.webp',
     imageAlt: 'Circular spa suite with sculpted Buddha wall relief, carved glowing leaf ceiling, and ambient mood lighting at Pretty Spa Ambala',
+    imageWidth: 765,
+    imageHeight: 1020,
     featuredOnHome: true,
   },
   {
@@ -147,6 +159,8 @@ export const spaServices: SpaService[] = [
     suggestedDurations: ['30 min', '45 min'],
     image: '/images/prityspa18.webp',
     imageAlt: 'Peaceful illuminated Buddha alcove with fresh marigold garland and warm candlelight at Pretty Spa Ambala',
+    imageWidth: 574,
+    imageHeight: 1020,
     featuredOnHome: true,
   },
   {
@@ -169,6 +183,8 @@ export const spaServices: SpaService[] = [
     suggestedDurations: ['60 min', '90 min'],
     image: '/images/prityspa3.webp',
     imageAlt: 'Private couple massage suite with twin therapy beds, warm pendant lights, ambient glow, and jacuzzi view at Pretty Spa Ambala',
+    imageWidth: 1280,
+    imageHeight: 960,
     featuredOnHome: true,
   },
   {
@@ -191,6 +207,8 @@ export const spaServices: SpaService[] = [
     suggestedDurations: ['60 min', '90 min'],
     image: '/images/prityspa16.webp',
     imageAlt: 'Serene twin-bed relaxation room with backlit greenery wall arches, rolled white towels, and orchid stems at Pretty Spa Ambala',
+    imageWidth: 765,
+    imageHeight: 1020,
     featuredOnHome: true,
   },
 ];

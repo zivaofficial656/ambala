@@ -83,7 +83,7 @@ export const siteConfig: SiteConfig = {
     defaultTitle: 'Pretty Spa | Luxury Spa & Wellness Centre in Ambala, Haryana',
     defaultDescription:
       'Discover Pretty Spa in Ambala, Haryana — a calm luxury spa and massage centre offering Swedish, Deep Tissue, Aromatherapy, Balinese, Thai, Couple Spa, and Full Body Relaxation treatments.',
-    ogImage: '/images/prityspa13.webp',
+    ogImage: '/images/og-image.jpg',
   },
 };
 

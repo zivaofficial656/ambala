@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { KeyboardEvent, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Phone } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
@@ -35,7 +35,22 @@ const visitSteps = [
 export function SpaServicesPage() {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | 'all'>('all');
   const [selectedService, setSelectedService] = useState<SpaService | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const telHref = getTelHref();
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = serviceCategories.length;
+    let nextIndex = -1;
+    if (e.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    if (e.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    if (e.key === 'Home') nextIndex = 0;
+    if (e.key === 'End') nextIndex = count - 1;
+    if (nextIndex !== -1) {
+      e.preventDefault();
+      setActiveCategory(serviceCategories[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   const filtered =
     activeCategory === 'all'
@@ -80,15 +95,22 @@ export function SpaServicesPage() {
             role="tablist"
             aria-label="Filter spa treatments by category"
           >
-            {serviceCategories.map((cat) => {
+            {serviceCategories.map((cat, index) => {
               const active = activeCategory === cat.id;
               return (
                 <button
                   key={cat.id}
+                  id={`service-tab-${cat.id}`}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls="service-tabpanel"
+                  tabIndex={active ? 0 : -1}
                   onClick={() => setActiveCategory(cat.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
                   className={`rounded-full px-5 py-2.5 text-xs font-medium uppercase tracking-editorial transition-all duration-200 ${
                     active
                       ? 'bg-champagne text-charcoal shadow-card'
@@ -101,7 +123,12 @@ export function SpaServicesPage() {
             })}
           </div>
 
-          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            id="service-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`service-tab-${activeCategory}`}
+            className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {filtered.map((service) => (
               <ServiceCard
                 key={service.id}
